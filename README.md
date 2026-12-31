@@ -1,63 +1,107 @@
 # Quiz CLI
 
-An interactive command-line quiz game for learning and testing JavaScript programming knowledge. The package metadata describes a quiz CLI built with Node.js ES modules.
+An interactive command-line quiz game for learning and testing programming knowledge. Choose a category, select the number of questions, answer in the terminal, and review your results. The application uses Node.js ES modules and built-in APIs.
 
-> **Repository status:** The checked-in `index.js` imports `src/input.js`, `src/quiz.js`, and `src/colors.js`, and loads `data/questions.json`. Those paths are not present in the repository file listing on `main` (which contains only `index.js`, `package.json`, `.DS_Store`, and `test-app.zip`). Consequently, the app cannot be confirmed runnable from the tracked files alone; restore or add the missing runtime files before starting it. The ZIP archive was not inspected as source code.
+## Features
+
+- Interactive category and question-count selection.
+- Multiple-choice quiz flow and a results summary.
+- Option to play another round without restarting.
+- Questions loaded from JSON data.
+- Terminal input and color helpers implemented in the application source.
+- Demonstrates JavaScript concepts including ES modules, async/await, promises, file-system operations, classes, array methods, destructuring, template literals, and error handling.
 
 ## Requirements
 
-- Node.js 18 or newer (as specified by `package.json`)
-- npm, which is distributed with Node.js
+- Node.js 18 or later.
+- npm (included with Node.js).
+
+No third-party runtime dependencies are declared in `package.json`.
 
 ## Setup
 
-From the repository root:
+The repository includes the main entry point and `package.json` at its root, and also includes `test-app.zip`, which contains the application’s local modules and question data. Extract the archive before running: the entry point imports files from `src/` and reads `data/questions.json` relative to itself.
 
 ```sh
-npm install
+git clone https://github.com/cjadhav1992/test-app.git
+cd test-app
+unzip -o test-app.zip
+cd test-app
 ```
 
-`package.json` declares no package dependencies, so installation is not currently required for third-party packages. The missing local modules and question data are still required by the application.
+The archive contains the runnable project directory, also named `test-app`. If your extraction tool places it elsewhere, change to the directory containing `package.json`, `index.js`, `src/`, and `data/`.
+
+No `npm install` is needed for the current project because `package.json` declares no external dependencies.
 
 ## Run
 
-From the repository root, after the missing files have been supplied:
+From the extracted application directory:
 
 ```sh
 npm start
 ```
 
-This runs `node index.js`. The entry point is an interactive terminal program: it loads the question data, prompts for a quiz category and question count, runs the quiz, displays results, and asks whether to play again. Exact category names, question content, and scoring behavior are defined in the missing `data/questions.json` and `src/` files and cannot be documented from the tracked source.
+This is equivalent to:
 
-## Tests
+```sh
+node index.js
+```
 
-Run the package's test script from the repository root:
+Use the terminal prompts to choose a category and question count, then enter the number of your chosen answer. After the results are displayed, answer the play-again prompt to continue or exit.
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm start` | Starts the interactive quiz (`node index.js`). |
+| `npm test` | Runs Node’s built-in test runner (`node --test`). The archive does not include dedicated test files. |
+
+## Configuration and quiz data
+
+There are no environment variables or external services. Categories and question content are stored in `data/questions.json` within the extracted application directory. `index.js` loads that file relative to its own location.
+
+## Project structure
+
+Repository root:
+
+```text
+test-app/
+├── index.js        # Entry point (also included in the application archive)
+├── package.json    # Package metadata, scripts, and Node.js engine requirement
+├── test-app.zip    # Complete application source and question-data archive
+└── .DS_Store       # macOS Finder metadata; not needed to run the app
+```
+
+Runnable application directory contained in the archive:
+
+```text
+test-app/
+├── index.js
+├── package.json
+├── data/
+│   └── questions.json  # Quiz categories and questions
+└── src/
+    ├── colors.js       # Terminal color/style helpers
+    ├── input.js        # Interactive terminal input helpers
+    └── quiz.js         # Quiz behavior and results
+```
+
+## Development and testing
+
+The package is named `quiz-cli`, version `1.0.0`, is configured as an ES module package, and declares a minimum Node.js version of `18.0.0`. Its entry point coordinates question loading, category selection, question selection, quiz execution, and the replay loop. The `Quiz` class, input prompts, and color helpers are separated into the `src/` modules.
+
+Run the available test command from the extracted application directory:
 
 ```sh
 npm test
 ```
 
-This invokes `node --test`. No test files appear in the repository listing, so there are currently no checked-in tests to describe or verify.
+The package defines this command as `node --test`; no test files are included in the archive.
 
-## Project layout
+## Contributing
 
-```text
-.
-├── index.js       # CLI entry point; handles quiz flow and loads questions
-├── package.json   # Package metadata, Node.js engine, and npm scripts
-├── src/           # Expected imported application modules; not present in listing
-├── data/          # Expected question data; not present in listing
-└── test-app.zip   # Archive; contents not inspected
-```
-
-## Configuration
-
-There are no environment variables or configuration files declared in `package.json` or referenced in the inspected entry point. The question source is hard-coded as `data/questions.json` relative to `index.js`.
-
-## Implementation notes
-
-The entry point uses Node.js built-in modules and ES module syntax. Its introductory comments identify the project as a learning example for promises and async/await, filesystem operations, terminal input, classes, array methods, destructuring, template literals, and error handling. The imported implementation files are not available in the tracked listing, so details beyond the entry-point flow are not independently verifiable.
+Contributions are welcome. Keep the interactive terminal flow usable, maintain compatibility with Node.js 18+, and include or update tests when changing behavior. Run `npm test` before submitting a pull request.
 
 ## License
 
-`package.json` declares the MIT license. The license text itself was not present in the file listing.
+The `package.json` metadata declares the MIT license. A separate `LICENSE` file is not included in the repository file listing.
