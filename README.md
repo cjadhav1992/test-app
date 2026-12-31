@@ -1,107 +1,85 @@
 # Quiz CLI
 
-An interactive command-line quiz game for learning and testing programming knowledge. Choose a category, select the number of questions, answer in the terminal, and review your results. The application uses Node.js ES modules and built-in APIs.
+An interactive command-line quiz game for learning and testing programming knowledge. Choose a category, select how many questions to answer, respond to the prompts, and review your results. The app is implemented in JavaScript as a Node.js ES module.
 
 ## Features
 
-- Interactive category and question-count selection.
-- Multiple-choice quiz flow and a results summary.
-- Option to play another round without restarting.
-- Questions loaded from JSON data.
-- Terminal input and color helpers implemented in the application source.
-- Demonstrates JavaScript concepts including ES modules, async/await, promises, file-system operations, classes, array methods, destructuring, template literals, and error handling.
+- Select a quiz category and question count interactively.
+- Answer questions in the terminal and view a results summary.
+- Play additional rounds without restarting the process.
+- Load quiz questions from JSON data.
+- Use terminal input and color helpers imported from local modules.
+- Explore JavaScript concepts demonstrated by the entry point, including ES modules, async/await, file-system operations, classes, array methods, destructuring, template literals, and error handling.
 
 ## Requirements
 
 - Node.js 18 or later.
-- npm (included with Node.js).
+- npm, which is included with Node.js.
 
-No third-party runtime dependencies are declared in `package.json`.
+The package declares no third-party dependencies, so `npm install` is not required by the current `package.json`.
 
-## Setup
+## Get the application files
 
-The repository includes the main entry point and `package.json` at its root, and also includes `test-app.zip`, which contains the application’s local modules and question data. Extract the archive before running: the entry point imports files from `src/` and reads `data/questions.json` relative to itself.
+The repository root contains `index.js`, `package.json`, and `test-app.zip`. The entry point imports modules from `src/` and reads `data/questions.json`; those paths must be present alongside the runnable `index.js`. The ZIP archive is provided with the repository, but its contents are not listed as individual GitHub files.
+
+Clone the repository and extract the archive:
 
 ```sh
 git clone https://github.com/cjadhav1992/test-app.git
 cd test-app
 unzip -o test-app.zip
-cd test-app
 ```
 
-The archive contains the runnable project directory, also named `test-app`. If your extraction tool places it elsewhere, change to the directory containing `package.json`, `index.js`, `src/`, and `data/`.
-
-No `npm install` is needed for the current project because `package.json` declares no external dependencies.
+After extraction, run the app from the directory containing the runnable `index.js`, `package.json`, `src/`, and `data/`. If the archive extracts into a nested directory, change into that directory before running the commands below.
 
 ## Run
-
-From the extracted application directory:
 
 ```sh
 npm start
 ```
 
-This is equivalent to:
+The start script runs `node index.js`. Follow the interactive prompts to choose a category and question count, then enter the number for each answer. At the end of a round, the app asks whether you want to play again.
 
-```sh
-node index.js
-```
-
-Use the terminal prompts to choose a category and question count, then enter the number of your chosen answer. After the results are displayed, answer the play-again prompt to continue or exit.
-
-## Scripts
+## Scripts and validation
 
 | Command | Description |
 | --- | --- |
-| `npm start` | Starts the interactive quiz (`node index.js`). |
-| `npm test` | Runs Node’s built-in test runner (`node --test`). The archive does not include dedicated test files. |
+| `npm start` | Launch the quiz with `node index.js`. |
+| `npm test` | Run Node.js's built-in test runner with `node --test`. |
 
-## Configuration and quiz data
+The repository listing contains no separate test files. The package is configured as an ES module (`"type": "module"`) and specifies `node >=18.0.0`.
 
-There are no environment variables or external services. Categories and question content are stored in `data/questions.json` within the extracted application directory. `index.js` loads that file relative to its own location.
+## Configuration and question data
 
-## Project structure
+The entry point loads `data/questions.json` relative to its own file location and reads categories from the `categories` property. There are no environment-variable settings or external services declared in `package.json`.
 
-Repository root:
+The entry point supports these question-count choices: all questions, three questions when the category has at least three, or five questions when it has at least five. For a limited count it uses the first questions in the category's stored order.
 
-```text
-test-app/
-├── index.js        # Entry point (also included in the application archive)
-├── package.json    # Package metadata, scripts, and Node.js engine requirement
-├── test-app.zip    # Complete application source and question-data archive
-└── .DS_Store       # macOS Finder metadata; not needed to run the app
-```
+## Repository layout
 
-Runnable application directory contained in the archive:
+Files visible at the repository root:
 
 ```text
-test-app/
-├── index.js
-├── package.json
-├── data/
-│   └── questions.json  # Quiz categories and questions
-└── src/
-    ├── colors.js       # Terminal color/style helpers
-    ├── input.js        # Interactive terminal input helpers
-    └── quiz.js         # Quiz behavior and results
+.
+├── .DS_Store       # macOS Finder metadata; not needed to run the app
+├── index.js        # Node.js ES-module entry point
+├── package.json    # Package metadata, scripts, and Node.js requirement
+└── test-app.zip    # Bundled application files
 ```
 
-## Development and testing
+The entry point refers to these supporting paths in the runnable application; the archive's internal file listing is not available from the repository file listing:
 
-The package is named `quiz-cli`, version `1.0.0`, is configured as an ES module package, and declares a minimum Node.js version of `18.0.0`. Its entry point coordinates question loading, category selection, question selection, quiz execution, and the replay loop. The `Quiz` class, input prompts, and color helpers are separated into the `src/` modules.
-
-Run the available test command from the extracted application directory:
-
-```sh
-npm test
+```text
+src/input.js       # Imported interactive prompt helpers
+src/quiz.js        # Imported Quiz class
+src/colors.js      # Imported terminal color helpers
+ data/questions.json # Quiz categories and questions loaded by index.js
 ```
 
-The package defines this command as `node --test`; no test files are included in the archive.
+## Package metadata
 
-## Contributing
+- Package name: `quiz-cli`
+- Version: `1.0.0`
+- License declared in `package.json`: MIT
 
-Contributions are welcome. Keep the interactive terminal flow usable, maintain compatibility with Node.js 18+, and include or update tests when changing behavior. Run `npm test` before submitting a pull request.
-
-## License
-
-The `package.json` metadata declares the MIT license. A separate `LICENSE` file is not included in the repository file listing.
+A separate `LICENSE` file is not present in the repository's root file listing.
